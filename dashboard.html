@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ragulraj 🎂</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700;800&family=Dancing+Script:wght@700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold: #FFD700;
+      --rose: #FF4D8D;
+      --purple: #7B2FBE;
+      --deep: #0a0015;
+      --card: rgba(255, 255, 255, 0.06);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--deep);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ---- CONFETTI BG ---- */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ---- HERO SECTION ---- */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px 80px;
+      background: radial-gradient(ellipse at top, #3D0066 0%, var(--deep) 70%);
+    }
+
+    .hero-emoji {
+      font-size: 5rem;
+      animation: bounce 1.5s ease infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .hero-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      background: linear-gradient(135deg, var(--gold), var(--rose), #C084FC);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin: 20px 0 10px;
+      text-shadow: none;
+      animation: shimmer 3s linear infinite;
+      background-size: 200%;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 0%;
+      }
+
+      100% {
+        background-position: 200%;
+      }
+    }
+
+    .hero-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 40px;
+    }
+
+    /* ---- WISHES CARD ---- */
+    /* ========================================================
+       ✏️  EDIT YOUR WISHES BELOW (inside .wishes-text)
+       ======================================================== */
+    .wishes-section {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .wishes-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 40px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 0 60px rgba(123, 47, 190, 0.3);
+      line-height: 1.9;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .wishes-card p {
+      margin-bottom: 16px;
+    }
+
+    .wishes-card .highlight {
+      color: var(--gold);
+      font-weight: 700;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+    }
+
+    /* ---- GALLERY ---- */
+    .gallery-section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 16px 50px rgba(255, 77, 141, 0.35);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(60, 0, 100, 0.92), transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .photo-card:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .photo-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    }
+
+    /* Photo placeholder (until real photos are added) */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, var(--purple), #FF4D8D44);
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .photo-placeholder span {
+      font-size: 0.8rem;
+      margin-top: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ---- VIDEO SECTION ---- */
+    .video-section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+      text-align: center;
+    }
+
+    .video-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 215, 0, 0.25);
+      box-shadow: 0 0 60px rgba(255, 215, 0, 0.15);
+      background: #000;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .video-wrapper:hover {
+      transform: translateY(-5px);
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      max-height: 500px;
+    }
+
+    /* Placeholder if no video */
+    .video-placeholder {
+      width: 100%;
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0035, #3D0066);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 1rem;
+      gap: 12px;
+    }
+
+    .video-placeholder .play-icon {
+      font-size: 4rem;
+      opacity: 0.4;
+    }
+
+    /* ---- MAILBOX SECTION ---- */
+    .mailbox-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 20px 100px;
+      text-align: center;
+    }
+
+    .mailbox-wrap {
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .mailbox-wrap:hover {
+      transform: scale(1.05);
+    }
+
+    .mailbox-svg {
+      width: 180px;
+      height: 180px;
+      filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.5));
+      animation: mailbounce 2s ease infinite;
+    }
+
+    @keyframes mailbounce {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(3deg);
+      }
+    }
+
+    .mailbox-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-top: 12px;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    .click-hint {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 6px;
+      animation: pulse 1.5s ease infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* ---- LETTER MODAL ---- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .letter-card {
+      background: linear-gradient(135deg, #1a0035, #2d0050);
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 28px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      padding: 50px 45px;
+      box-shadow: 0 0 100px rgba(255, 77, 141, 0.4);
+      animation: openLetter 0.5s ease;
+      position: relative;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .letter-body {
+      max-height: 450px;
+      overflow-y: auto;
+      padding-right: 15px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    /* Custom scrollbar */
+    .letter-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .letter-body::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    .letter-body::-webkit-scrollbar-thumb {
+      background: #FFD700;
+      border-radius: 10px;
+    }
+
+    @keyframes openLetter {
+      from {
+        transform: scale(0.5) rotate(-5deg);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    .letter-emoji {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .letter-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+    }
+
+    /* ========================================================
+       ✏️  EDIT YOUR SECRET LETTER BELOW (inside .letter-body)
+       ======================================================== */
+    .letter-body {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.85);
+      text-align: left;
+    }
+
+    .letter-body p {
+      margin-bottom: 14px;
+    }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--rose);
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .close-btn:hover {
+      color: #fff;
+    }
+
+    /* ---- SCROLL ANIMATIONS ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 30px 20px;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* ---- INTERACTIVE CAKE ---- */
+    .cake-section {
+      position: relative;
+      z-index: 1;
+      padding: 60px 20px 100px;
+      text-align: center;
+    }
+
+    .cake-container {
+      position: relative;
+      width: 250px;
+      height: 200px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .cake-layer {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 60px;
+      background: linear-gradient(to right, #633318, #8B4513);
+      border-radius: 30px / 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .cake-layer-2 {
+      bottom: 40px;
+      width: 150px;
+      height: 50px;
+      background: linear-gradient(to right, #FF4D8D, #FF85A2);
+    }
+
+    .cake-layer-3 {
+      bottom: 75px;
+      width: 100px;
+      height: 40px;
+      background: linear-gradient(to right, #FFD700, #FFEA70);
+    }
+
+    .candle {
+      position: absolute;
+      bottom: 110px;
+      left: 50%;
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(to bottom, #fff, #eee);
+      border-radius: 4px;
+      transform: translateX(-50%);
+      transition: opacity 0.3s;
+    }
+
+    .candle-1 {
+      transform: translateX(-40px);
+    }
+
+    .candle-2 {
+      transform: translateX(-50%);
+    }
+
+    .candle-3 {
+      transform: translateX(28px);
+    }
+
+    .flame {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      width: 12px;
+      height: 20px;
+      background: orange;
+      border-radius: 50% 50% 35% 35%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 15px rgba(255, 165, 0, 0.8);
+      animation: flicker 0.6s ease infinite alternate;
+    }
+
+    .flame.extinguished {
+      display: none;
+    }
+
+    @keyframes flicker {
+      0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateX(-50%) scale(1.1) rotate(2deg);
+        opacity: 1;
+      }
+    }
+
+    .cake-msg {
+      margin-top: 30px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .cake-msg.show {
+      opacity: 1;
+    }
+
+    /* ---- HOVER REVEAL IMAGE ---- */
+    /* ---- LETTER BACKGROUND ---- */
+    .letter-card {
+      position: relative;
+      background: linear-gradient(rgba(26, 0, 53, 0.85), rgba(45, 0, 80, 0.85)), url('image 12.jpeg');
+      background-size: cover;
+      background-position: center;
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 28px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      padding: 50px 45px;
+      box-shadow: 0 0 100px rgba(255, 77, 141, 0.4);
+      animation: openLetter 0.5s ease;
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- RESPONSIVE TWEAKS ---- */
+    @media (max-width: 768px) {
+      .hero { padding: 80px 20px 40px; }
+      .section-title { font-size: 1.8rem; }
+      .wishes-card { padding: 30px 25px; font-size: 1rem; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 15px; }
+      .cake-container { transform: scale(0.8); margin-bottom: -30px; }
+      .letter-card { padding: 40px 25px; width: 95%; }
+      .letter-body { max-height: 40vh; font-size: 0.95rem; }
+      .video-section { padding-bottom: 50px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2rem !important; }
+      .section-title { font-size: 1.5rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .photo-card { aspect-ratio: 1/1; }
+      .video-wrapper { border-radius: 12px; }
+      .mailbox-svg { width: 150px; height: 150px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ======================================================
+     🎉 HERO SECTION
+     ====================================================== -->
+  <section class="hero">
+    <div class="hero-emoji">🎂</div>
+    <h1 class="hero-title">Happy Birthday, Ragulraj!</h1>
+    <!-- ✏️ Edit the subtitle below -->
+    <p class="hero-subtitle">"Today is your day, and forever you are my brother ❤️"</p>
+    <p class="hero-subtitle">"The story of two souls growing through life side by side 😇🥰🫂"</p>
+  </section>
+
+  <!-- ======================================================
+     💌 WISHES SECTION — EDIT YOUR MESSAGE BELOW
+     ====================================================== -->
+  <section class="wishes-section reveal">
+    <h2 class="section-title">✨ My Wishes For You ✨</h2>
+    <div class="wishes-card">
+      <p class="highlight">Dear Ragulraj,</p>
+      <p>
+        My dear bro, happy birthday to you! You have always been one of the most important person in my life. More than
+        a brother, you have been my guide, protector, and strongest support system. Every moment spent with you has
+        taught me something valuable, and I truly feel lucky to have you in my life. I wish you endless happiness,
+        success, peace, and good health in everything you do.
+      </p>
+      <p>
+        From my childhood till now, you have always stood beside me during both happy , sad and difficult times. Your
+        advice, care, and encouragement have helped me grow stronger and more confident. Whenever I feel confused or
+        stressed, your words give me strength and clarity. Thank you for being such an amazing elder brother and for
+        always believing in me.
+      </p>
+      <p>
+        Bro, life becomes more fun and meaningful because of you. Your smile, your energy, and even your funny moments
+        make our family happier. No matter how busy life becomes, the bond we share will always remain special. I hope
+        your future is filled with unforgettable memories, exciting opportunities, and beautiful moments with the
+        people you love.
+      </p>
+      <p>
+        Anna, you are truly my inspiration. I admire your hard work, patience, and the way you handle responsibilities.
+        I always look up to you and learn many things from your journey. You deserve all the success and happiness in
+        this world because of the kind-hearted person you are.
+      </p>
+      <p>
+        Happy Birthday anneeee!!! Nee enakku brother mattum illa, role model um. Ungaloda support and motivation nala
+        than naan neraya things learn panniruken. Ungaloda life full ah happiness, success, peace, and good health
+        irukkanum. May all your dreams come true and may every year bring more joy and achievements into your life.
+      </p>
+      <p>
+        And finally, thank you for all the laughter, care, and unforgettable memories we share together. No matter where
+        life takes us, you will always remain my favorite person and my forever support system. Once again, wishing you
+        a very happy birthday filled with love, happiness, and countless blessings. Love you, brother!!!
+      </p>
+      <p class="highlight" style="text-align:right;">✨ By your brother ✨, Poobeshraj 💛!!!</p>
+    </div>
+  </section>
+
+  <!-- ======================================================
+     📸 PHOTO GALLERY — REPLACE IMAGES BELOW
+     ====================================================== -->
+  <section class="gallery-section reveal">
+    <h2 class="section-title">📸 Our Memories Together!!!</h2>
+    <div class="gallery-grid">
+
+      <div class="photo-card">
+        <img src="image 1.jpeg" alt="Memory 1" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"From childhood memories to unforgettable moments together❤️!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 2.jpeg" alt="Memory 2" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Bro in crime 😅😂!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 3.png" alt="Memory 3" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Unforgettable moments🫂🤗!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 4.jpeg" alt="Memory 4" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Every picture holds a story we will never forget❤️!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 5.jpeg" alt="Memory 5" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Style, attitude, and power in one frame 😎!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 6.jpeg" alt="Memory 6" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Hero vibes with a fearless attitude⚡!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 7.jpeg" alt="Memory 7" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Walking like a king, living like a legend⚡💥🔥!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 8.jpeg" alt="Memory 8" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Growing up together, Dive into the story behind every picture 😄"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 9.jpeg" alt="Memory 9" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Smiles all around, Best brother ever🫂🤗❤️!"</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================
+     👨‍👩‍👦 FAMILY MOMENTS SECTION
+     ====================================================== -->
+  <section class="gallery-section reveal">
+    <h2 class="section-title">👨‍👩‍👦 Family Moments</h2>
+    <div class="gallery-grid">
+
+      <div class="photo-card">
+        <img src="image 10.jpeg" alt="Family 1" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Pure family love ❤️ The real strength behind every success — family 🫂🤗!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 11.jpeg" alt="Family 2" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"A family full of love, laughter, and endless support❤️!"</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="image 13.jpeg" alt="Family 3" />
+        <div class="photo-overlay">
+          <span class="photo-caption">"Always together,Special bond🫂🤗!"</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================
+     🎂 INTERACTIVE CAKE SECTION
+     ====================================================== -->
+  <section class="cake-section reveal">
+    <h2 class="section-title">🎂 Blow the Candles!</h2>
+    <p style="color:rgba(255,255,255,0.5); margin-bottom: 40px;">Click each flame to make a wish...</p>
+
+    <div class="cake-container">
+      <div class="cake-layer cake-layer-1"></div>
+      <div class="cake-layer cake-layer-2"></div>
+      <div class="cake-layer cake-layer-3"></div>
+
+      <div class="candle candle-1" onclick="extinguish(this)">
+        <div class="flame"></div>
+      </div>
+      <div class="candle candle-2" onclick="extinguish(this)">
+        <div class="flame"></div>
+      </div>
+      <div class="candle candle-3" onclick="extinguish(this)">
+        <div class="flame"></div>
+      </div>
+    </div>
+
+    <div class="cake-msg" id="cake-msg">Make a wish! ❤️🌟</div>
+  </section>
+
+  <section class="video-section reveal">
+    <h2 class="section-title">🎬 Special Videos For You</h2>
+    <div class="video-grid">
+      <div class="video-wrapper">
+        <video controls src="video 1.mp4"></video>
+      </div>
+      <div class="video-wrapper">
+        <video controls src="video 2.mp4"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+     💌 MAILBOX — CLICK TO REVEAL SECRET LETTER
+     ====================================================== -->
+  <section class="mailbox-section reveal">
+    <h2 class="section-title" style="margin-bottom:40px;">💌 A Secret Message For You</h2>
+    <div class="mailbox-wrap" onclick="openLetter()" title="Click to open your letter!">
+      <svg class="mailbox-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Mailbox body -->
+        <rect x="30" y="80" width="140" height="90" rx="14" fill="#2d0050" stroke="#FFD700" stroke-width="2.5" />
+        <!-- Envelope flap (open/animated) -->
+        <polygon points="30,80 100,140 170,80" fill="#7B2FBE" stroke="#FFD700" stroke-width="2">
+          <animate attributeName="points" values="30,80 100,140 170,80; 30,80 100,100 170,80; 30,80 100,140 170,80"
+            dur="3s" repeatCount="indefinite" />
+        </polygon>
+        <!-- Letter peeking -->
+        <rect x="60" y="85" width="80" height="55" rx="6" fill="#fff" opacity="0.9">
+          <animate attributeName="y" values="85;70;85" dur="3s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.9;0.5;0.9" dur="3s" repeatCount="indefinite" />
+        </rect>
+        <!-- Heart on letter -->
+        <text x="100" y="122" text-anchor="middle" font-size="20">
+          ❤️
+          <animate attributeName="y" values="122;107;122" dur="3s" repeatCount="indefinite" />
+        </text>
+        <!-- Flag -->
+        <rect x="155" y="50" width="5" height="35" rx="2" fill="#FFD700" />
+        <polygon points="160,50 180,58 160,66" fill="#FF4D8D" />
+        <!-- Post base -->
+        <rect x="85" y="168" width="30" height="14" rx="4" fill="#FFD700" opacity="0.8" />
+      </svg>
+      <p class="mailbox-label">📬 Open Your Letter</p>
+      <p class="click-hint">Click to reveal a secret message...</p>
+    </div>
+  </section>
+
+  <!-- ======================================================
+     💌 LETTER MODAL — EDIT SECRET MESSAGE BELOW
+     ====================================================== -->
+  <div class="modal-overlay" id="letter-modal" onclick="closeLetter(event)">
+    <div class="letter-card" id="letter-card">
+      <button class="close-btn" onclick="closeLetterDirect()">✕</button>
+      <div class="letter-emoji">💌</div>
+      <h3 class="letter-title">A Letter From My Heart</h3>
+      <div class="letter-body">
+        <!-- ✏️ ==== EDIT YOUR SECRET LETTER HERE ==== ✏️ -->
+        <p>My dear Bro❤️,</p>
+        <p>
+          Dai 😄 Pirandha Naal Valthukal da 🎉🥳❤️ Apro mela irukkura ellam pathiya 👀, epdi irukku nu replay kudu 😌.
+          Summa mah irundha apo thonichu 🤔, wishes ahh ipdi sonna epdi irukkum nu 💭. So adunala try pannen da 😅, ena
+          nalla irukka ❤️. Inda idea 1st ehh vandhu irundha 🔥 inum neraiya add panni iruppen da 😌, but add panna namba
+          kitha photo ta illa 📸🥲.
+        </p>
+        <p>
+          Apro chinna vasula 👶 na unta vangatha adi ila 😂, apro ni enta vangatha tittu illa 😅. Evulo tha sandha
+          potalum
+          🤜🤛 last la eppayum pola pesiduvom 😌❤️. Apdi ehh neraiya kastagal kadandu vandhachu 💪✨. Apro chinna
+          vayasula, enakkaga neraya vithu kudhutu irukka 🥺❤️, apro na kethada some what enakku kudutu irukka 😄, but
+          adellam enakku apo purila 😅, but now I realise those things 🫶✨.
+        </p>
+        <p>
+          I am very lucky about that bro ❤️🍀. Apro ni “ANNA nu kupda sonna” 😎 but nah apdi kutadu ila 😂. Una nah
+          vithula “ANNA” nu kupdalanalum 🏠 veliya ponah “Enoda annehh” 😌 or “yeaa Anna” 😄 or “Ragulraj Anna” 🔥 nu
+          kuptu irukken (idu edo movie dialoge nu yosikkadha sari ya 🎬😂). Unna engaiyum vithu kudukka maten bro 🤝❤️,
+          vithula pesuradu vera 😅, veliya pesuradu vera 😎.
+        </p>
+        <p>
+          Apro years may go ⏳✨. Apro ni velaikkum kelambitha 💼🚶♂️. Ena sandha poda tha alu illa mahh pochu 🥲😂. Ena
+          pandradu big boys agithu irukom la 😌💪. Ni velaikku ponah pudusu la 🌍, konjam lonely ya ta irunchu 😔 but
+          poga
+          poga adapt agiten 🙂. Adha pannanum, situation iku yeatha madiri marikkanum la ✨. Aparam la ni vara apo la 😄
+          konjam tittuven 😅 sandha poduven 🤜🤛, idellam pandradukku alu ila 🥲, ena pandradu ni vara apo ta pannanum
+          😂❤️. Adunala ta bro 😌, edum kochukadha 🙏. Kochukitalum paravala 😅, na apdi ta pannuven bro 😂. Vera vali
+          ila 🤷♂️ idelam ni kethu ta aganum 😎🔥. Sariyaaaaa!!! 😁❤️
+        </p>
+        <p>
+          Sari apro inum solla neraiya irukku 🥹, apram sollikalm 😌. Sari sikkaram vithula elam solli 🏠 anni ya kutitu
+          vanga bro 💍❤️. Amaidiya vehh irukkiga 😄. Apro anni la vandha 👰✨, na epaiyum pola una tittuven 😂 elam
+          pannuven 😅, idellam anni kitha sollidugga 🤭. Sari ya 😄, Anni um edum solla matagga nu thu nenaikkuran 😂🙈
+          papom 😅. If you're reading this 📖, it means I found a way to say what I've always found hard to say out loud
+          🥹❤️ — I'm so proud to call you my brother 🤝❤️.
+        </p>
+        <p>
+          We've been through so much together 💪✨. Even when we annoy each other 😂, there's nobody else I'd rather have
+          as my brother ❤️. Your strength 💪, your humor 😄, and your heart ❤️ are what make you so special 🌟. No
+          matter
+          where life takes us 🌍✨, remember that I'll always be in your corner cheering you on 📣❤️. Keep aiming high
+          🚀, because the sky is the limit for you 🌌🔥!
+        </p>
+        <p>
+          Happy Birthday, bro 🎂🥳❤️. May every day of your life be as bright as you make mine 🌟💖.
+        </p>
+      </div>
+      <p class="letter-sign">✨ With all my Love ✨By your brother ✨, Poobeshraj 💛!!!</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Made with ❤️ for Ragulraj's Birthday 🎂 &nbsp;|&nbsp; 15 May 2026</p>
+  </footer>
+
+  <script>
+    // ===== CONFETTI =====
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    const colors = ['#FFD700', '#FF4D8D', '#C084FC', '#60A5FA', '#34D399', '#FB923C'];
+    let pieces = [];
+    for (let i = 0; i < 120; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 2 + 1,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.15,
+        drift: (Math.random() - 0.5) * 1.5,
+        opacity: Math.random() * 0.7 + 0.3
+      });
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.speed;
+        p.x += p.drift;
+        p.angle += p.spin;
+        if (p.y > canvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      requestAnimationFrame(drawConfetti);
+    }
+    drawConfetti();
+
+    // ===== SCROLL REVEAL =====
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ===== LETTER MODAL =====
+    function openLetter() {
+      document.getElementById('letter-modal').classList.add('open');
+    }
+    function closeLetter(e) {
+      if (e.target === document.getElementById('letter-modal')) {
+        document.getElementById('letter-modal').classList.remove('open');
+      }
+    }
+    function closeLetterDirect() {
+      document.getElementById('letter-modal').classList.remove('open');
+    }
+
+    // ===== CAKE LOGIC =====
+    let extinguishedCount = 0;
+    function extinguish(candle) {
+      const flame = candle.querySelector('.flame');
+      if (!flame.classList.contains('extinguished')) {
+        flame.classList.add('extinguished');
+        extinguishedCount++;
+
+        if (extinguishedCount === 3) {
+          document.getElementById('cake-msg').innerHTML = "May all your wishes come true! ✨ <br> I Will be with you untill my last bro🫂🤗!";
+          document.getElementById('cake-msg').classList.add('show');
+          triggerCelebration();
+        }
+      }
+    }
+
+    function triggerCelebration() {
+      // Massive confetti burst
+      for (let i = 0; i < 100; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 15 + 5,
+          h: Math.random() * 10 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 5 + 3,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.3,
+          drift: (Math.random() - 0.5) * 3,
+          opacity: Math.random() * 0.7 + 0.3
+        });
+      }
+    }
+
+  </script>
+</body>
+
+</html>

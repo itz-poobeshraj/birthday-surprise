@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ragulraj 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700;800&family=Dancing+Script:wght@700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold: #FFD700;
+      --deep-gold: #FFA500;
+      --rose: #FF4D8D;
+      --purple: #7B2FBE;
+      --deep-purple: #3D0066;
+      --light-purple: #C084FC;
+      --bg: #0a0015;
+      --card-bg: rgba(255, 255, 255, 0.05);
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    /* ===== STARS BACKGROUND ===== */
+    #stars-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* ===== FLOATING HEARTS ===== */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.5rem;
+      animation: floatHeart linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.8;
+      }
+
+      90% {
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ===== LOGIN WRAPPER ===== */
+    #login-page {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-container {
+      display: flex;
+      gap: 0;
+      width: 100%;
+      max-width: 950px;
+      min-height: 540px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(196, 100, 255, 0.4), 0 0 30px rgba(255, 77, 141, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* ===== LEFT PANEL - BROTHERS BOND ===== */
+    .bond-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #3D0066, #7B2FBE, #FF4D8D);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bond-panel::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      top: -80px;
+      left: -80px;
+    }
+
+    .bond-panel::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      bottom: -50px;
+      right: -50px;
+    }
+
+    .bond-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Brothers SVG Animation */
+    .brothers-svg-wrap {
+      position: relative;
+      z-index: 2;
+      width: 220px;
+      height: 220px;
+    }
+
+    .brothers-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
+    }
+
+    /* Pulse ring around brothers */
+    .pulse-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 215, 0, 0.4);
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    .pulse-ring:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
+    .pulse-ring:nth-child(3) {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    .bond-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      margin-top: 22px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInOut 3s ease-in-out infinite;
+    }
+
+    @keyframes fadeInOut {
+
+      0%,
+      100% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* ===== RIGHT PANEL - LOGIN FORM ===== */
+    .login-panel {
+      flex: 1;
+      background: rgba(10, 0, 21, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 40px;
+      backdrop-filter: blur(20px);
+    }
+
+    .login-logo {
+      font-size: 3rem;
+      margin-bottom: 8px;
+      animation: bounce 1.5s ease infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .login-heading {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .login-subhead {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .form-group {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--light-purple);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group input[type="date"] {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      color-scheme: dark;
+    }
+
+    .form-group input:focus,
+    .form-group input[type="date"]:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(255, 77, 141, 0.15);
+    }
+
+    .form-group input[readonly] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 6px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--purple), var(--rose));
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 30px rgba(255, 77, 141, 0.35);
+      margin-top: 10px;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(255, 77, 141, 0.55);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .error-msg {
+      color: #FF6B6B;
+      font-size: 0.83rem;
+      text-align: center;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* ===== TRANSITION OVERLAY ===== */
+    #transition-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, #7B2FBE, #0a0015);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s;
+    }
+
+    #transition-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .transition-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+      animation: zoomIn 0.8s ease;
+    }
+
+    .transition-emoji {
+      font-size: 4rem;
+      margin-top: 15px;
+      animation: spin 1s ease infinite;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spin {
+
+      0%,
+      100% {
+        transform: rotate(-10deg) scale(1);
+      }
+
+      50% {
+        transform: rotate(10deg) scale(1.2);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .login-container {
+        flex-direction: column;
+        min-height: auto;
+        border-radius: 20px;
+      }
+
+      .bond-panel {
+        padding: 40px 20px;
+      }
+
+      .login-panel {
+        padding: 35px 25px;
+      }
+
+      .bond-title {
+        font-size: 1.8rem;
+      }
+
+      .login-heading {
+        font-size: 1.5rem;
+      }
+
+      html,
+      body {
+        overflow: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Stars Canvas -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Floating Hearts -->
+  <div class="hearts-container" id="hearts-container"></div>
+
+  <!-- Login Page -->
+  <div id="login-page">
+    <div class="login-container">
+
+      <!-- Left: Brothers Bond Animation -->
+      <div class="bond-panel">
+        <div class="bond-title">Brothers Forever 💛</div>
+
+        <div style="position:relative; display:inline-block;">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring"></div>
+          <div class="brothers-svg-wrap">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- Glow circle -->
+              <circle cx="100" cy="100" r="90" fill="rgba(255,255,255,0.04)" stroke="rgba(255,215,0,0.2)"
+                stroke-width="1" />
+
+              <!-- Older Brother (left) -->
+              <g id="elder-bro">
+                <!-- Body -->
+                <rect x="48" y="95" width="38" height="55" rx="10" fill="#FF8C42" opacity="0.9" />
+                <!-- Head -->
+                <circle cx="67" cy="80" r="20" fill="#FDBCB4" />
+                <!-- Hair -->
+                <ellipse cx="67" cy="62" rx="19" ry="10" fill="#3D1C02" />
+                <!-- Eyes -->
+                <circle cx="60" cy="78" r="2.5" fill="#3D1C02" />
+                <circle cx="74" cy="78" r="2.5" fill="#3D1C02" />
+                <!-- Smile -->
+                <path d="M61 86 Q67 92 73 86" stroke="#3D1C02" stroke-width="2" fill="none" stroke-linecap="round" />
+                <!-- Arms -->
+                <rect x="22" y="98" width="30" height="12" rx="6" fill="#FF8C42" opacity="0.9" />
+                <rect x="82" y="98" width="30" height="12" rx="6" fill="#FF8C42" opacity="0.9" />
+                <!-- Legs -->
+                <rect x="51" y="147" width="14" height="30" rx="7" fill="#2C3E50" />
+                <rect x="69" y="147" width="14" height="30" rx="7" fill="#2C3E50" />
+              </g>
+
+              <!-- Younger Brother (right) -->
+              <g id="young-bro">
+                <!-- Body -->
+                <rect x="114" y="105" width="34" height="47" rx="9" fill="#5B8DEF" opacity="0.9" />
+                <!-- Head -->
+                <circle cx="131" cy="91" r="18" fill="#FDBCB4" />
+                <!-- Hair -->
+                <ellipse cx="131" cy="75" rx="17" ry="9" fill="#1a1a1a" />
+                <!-- Eyes -->
+                <circle cx="124.5" cy="89" r="2.2" fill="#1a1a1a" />
+                <circle cx="137.5" cy="89" r="2.2" fill="#1a1a1a" />
+                <!-- Smile -->
+                <path d="M125 97 Q131 103 137 97" stroke="#1a1a1a" stroke-width="2" fill="none"
+                  stroke-linecap="round" />
+                <!-- Arms (one reaching toward elder) -->
+                <rect x="88" y="108" width="28" height="11" rx="5.5" fill="#5B8DEF" opacity="0.9" />
+                <rect x="146" y="108" width="26" height="11" rx="5.5" fill="#5B8DEF" opacity="0.9" />
+                <!-- Legs -->
+                <rect x="117" y="149" width="13" height="28" rx="6.5" fill="#1a1a2e" />
+                <rect x="133" y="149" width="13" height="28" rx="6.5" fill="#1a1a2e" />
+              </g>
+
+              <!-- Linked Hands (clasped in the middle) -->
+              <ellipse cx="111" cy="110" rx="9" ry="7" fill="#FDBCB4" opacity="0.9" />
+              <ellipse cx="89" cy="110" rx="9" ry="7" fill="#FDBCB4" opacity="0.9" />
+
+              <!-- Heart above -->
+              <text x="92" y="50" font-size="22" text-anchor="middle" fill="#FF4D8D">
+                <animateTransform attributeName="transform" type="scale" values="1;1.25;1" dur="1.2s"
+                  repeatCount="indefinite" additive="sum" from="0 92 50" to="0 92 50" />
+                ❤️
+              </text>
+
+              <!-- Stars sparkle -->
+              <circle cx="30" cy="40" r="2" fill="#FFD700" opacity="0.8">
+                <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="170" cy="30" r="2" fill="#FFD700" opacity="0.8">
+                <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.5s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="155" cy="160" r="2" fill="#FFD700" opacity="0.8">
+                <animate attributeName="opacity" values="0;1;0" dur="2.3s" begin="1s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="40" cy="165" r="2" fill="#FFD700" opacity="0.8">
+                <animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.3s" repeatCount="indefinite" />
+              </circle>
+            </svg>
+          </div>
+        </div>
+
+        <p class="bond-subtitle">"A brother is a gift to the heart,<br />a friend to the spirit." 🌟</p>
+      </div>
+
+      <!-- Right: Login Form -->
+      <div class="login-panel">
+        <div class="login-logo">🎂</div>
+        <h1 class="login-heading">Welcome, Ragulraj!</h1>
+        <p class="login-subhead">Something special awaits you...</p>
+
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="username-input" value="Ragulraj" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>🗓️ Enter Your Birthday Date</label>
+          <input type="date" id="date-password" max="2100-12-31" />
+          <p class="hint">Hint: Your birthday is your password! (DD/MM/YYYY)</p>
+        </div>
+
+        <button class="login-btn" id="login-btn" onclick="doLogin()">
+          🎉 Open My Gift
+        </button>
+        <p class="error-msg" id="error-msg">❌ Wrong date! Try your birthday. 😉</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Transition Overlay -->
+  <div id="transition-overlay">
+    <div class="transition-text">Happy Birthday, Ragulraj! 🎂</div>
+    <div class="transition-emoji">🎉</div>
+  </div>
+
+  <script>
+    // ===== STARS BACKGROUND =====
+    const canvas = document.getElementById('stars-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 200; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5 + 0.3,
+          alpha: Math.random(),
+          speed: Math.random() * 0.005 + 0.002
+        });
+      }
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.alpha += s.speed;
+        if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+
+    resizeCanvas();
+    initStars();
+    drawStars();
+    window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+    // ===== FLOATING HEARTS =====
+    const emojis = ['❤️', '💛', '💜', '💙', '🧡', '💗', '✨', '🌟', '🎂', '🎈'];
+    const container = document.getElementById('hearts-container');
+
+    function spawnHeart() {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+      const dur = Math.random() * 6 + 7;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = Math.random() * 3 + 's';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 3) * 1000);
+    }
+
+    for (let i = 0; i < 15; i++) spawnHeart();
+    setInterval(spawnHeart, 1200);
+
+    // ===== LOGIN LOGIC =====
+    function doLogin() {
+      const dateInput = document.getElementById('date-password').value;
+      // Expected: 2000-05-15 (YYYY-MM-DD format from input[type=date])
+      const correct = '2000-05-15';
+      const errEl = document.getElementById('error-msg');
+
+      if (!dateInput) {
+        errEl.textContent = '📅 Please select your birthday date!';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      if (dateInput === correct) {
+        errEl.style.display = 'none';
+        // Show transition
+        const overlay = document.getElementById('transition-overlay');
+        overlay.classList.add('show');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 2200);
+      } else {
+        errEl.textContent = '❌ Wrong date! Hint: Enter your birthday date 😉';
+        errEl.style.display = 'block';
+        document.getElementById('date-password').style.borderColor = '#FF6B6B';
+        setTimeout(() => {
+          document.getElementById('date-password').style.borderColor = '';
+        }, 1000);
+      }
+    }
+
+    // Enter key support
+    document.getElementById('date-password').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+  </script>
+</body>
+
+</html>
